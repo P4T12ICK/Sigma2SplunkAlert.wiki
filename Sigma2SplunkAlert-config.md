@@ -32,5 +32,8 @@ alert_action:
 * triggered_alerts: Add alert to triggered alerts with specific severity.
 
 ## Email action
+![text](https://github.com/P4T12ICK/Sigma2SplunkAlert/blob/master/Sigma2SplunkAlert_Email.jpg)
 
-
+## Token
+Following token are supported:
+* %fields%: use the fields information of the Sigma file and generates a table in the Email body, which is filled with the values of the alert by using the Splunk tokens $result.fieldname$.
