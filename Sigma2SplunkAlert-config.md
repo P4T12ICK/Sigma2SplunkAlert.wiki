@@ -1,4 +1,3 @@
-# Sigma2SplunkAlert config
 Sigma2SplunkAlert uses a configuration in yml syntax to provide Splunk Alerts configuration values:
 ````
 cron_schedule: '*/10 * * * *'
