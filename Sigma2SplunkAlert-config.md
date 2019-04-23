@@ -31,7 +31,7 @@ alert_action:
 * triggered_alerts: Add alert to triggered alerts with specific severity.
 
 ## Email action
-![text](https://github.com/P4T12ICK/Sigma2SplunkAlert/blob/master/Sigma2SplunkAlert_Email.jpg)
+![text](https://github.com/P4T12ICK/Sigma2SplunkAlert/blob/master/images/Sigma2SplunkAlert_Email.jpg)
 
 ## Token
 Following token are supported:
