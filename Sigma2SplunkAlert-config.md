@@ -33,6 +33,8 @@ alert_action:
 ## Email action
 ![text](https://github.com/P4T12ICK/Sigma2SplunkAlert/blob/master/images/Sigma2SplunkAlert_Email.jpg)
 
+In the Email message, | is the character for a new line.
+
 ## Token
 Following token are supported:
 * %fields%: use the fields information of the Sigma file and generates a table in the Email body, which is filled with the values of the alert by using the Splunk tokens $result.fieldname$.
