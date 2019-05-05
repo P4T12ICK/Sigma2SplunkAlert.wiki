@@ -38,3 +38,17 @@ In the Email message, | is the character for a new line.
 ## Token
 Following token are supported:
 * %fields%: use the fields information of the Sigma file and generates a table in the Email body, which is filled with the values of the alert by using the Splunk tokens $result.fieldname$.
+* %mitre%: use the information of Mitre ATT&CK Technique ID and Mitre ATT&CK Tactic in the Email body.
+* %title%: use the Sigma title in the Email body.
+* %status%: use the Sigma status in the Email body.
+* %description%: use the Sigma description in the Email body.
+* %references%: use the Sigma references in the Email body.
+* %tags%: use the Sigma tags in the Email body.
+* %author%: use the Sigma author in the Email body.
+* %date%: use the Sigma date in the Email body.
+* %falsepositives%: use the Sigma falsepositives in the Email body.
+* %level%: use the Sigma level in the Email body.
+
+## Summary Index
+The Splunk Summary Index can be used to store the triggered alerts. Subsequently, further correlation between triggered alerts can be performed. By enabling summary_index in the Sigma2SplunkAlert config, the Splunk collect command is added at the end of the Splunk search. Therefore, the results of the alert are stored in the summary index.
+
