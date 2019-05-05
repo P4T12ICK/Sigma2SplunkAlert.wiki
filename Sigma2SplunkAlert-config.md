@@ -20,6 +20,8 @@ alert_action:
         sendresults: 0
     triggered_alerts:
         severity: 3
+    summary_index:
+        source: 1
 ````
 
 * cron_schedule: The cron schedule for the alert.
