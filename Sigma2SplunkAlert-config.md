@@ -4,6 +4,8 @@ cron_schedule: '*/10 * * * *'
 earliest_time: '-10m'
 latest_time: 'now'
 app: 'detection_rule_repository'
+type: 'alert'
+whitelist: 1
 alert_action: 
     email:
         to: 'test@test.de' 
@@ -28,6 +30,8 @@ alert_action:
 * earliest_time: The Splunk earliest time for the alert.
 * latest_time: The Splunk latest time for the alert.
 * app: The Splunk alert dispatch app.
+* type: Generate a report or alert.
+* whitelist: Use whitelist into the searches and creates csv templates into the lookups folder
 * alert_action: Contains either an email action or triggered_alerts action or both (as shown in example).
 * email: different options for email alert action (see next chapter for further info).
 * triggered_alerts: Add alert to triggered alerts with specific severity.
