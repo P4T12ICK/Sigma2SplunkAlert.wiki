@@ -1,4 +1,7 @@
-Sigma2SplunkAlert uses a configuration in yml syntax to provide Splunk Alerts configuration values:
+Sigma2SplunkAlert uses a configuration in yml syntax to provide Splunk Alerts configuration values. Sigma2SplunkAlert supports the generation of Splunk alerts and Splunk reports.
+
+## Splunk Alert 
+
 ````
 cron_schedule: '*/10 * * * *'
 earliest_time: '-10m'
@@ -35,6 +38,24 @@ alert_action:
 * alert_action: Contains either an email action or triggered_alerts action or both (as shown in example).
 * email: different options for email alert action (see next chapter for further info).
 * triggered_alerts: Add alert to triggered alerts with specific severity.
+
+## Splunk report
+
+````
+cron_schedule: '*/10 * * * *'
+earliest_time: '-10m'
+latest_time: 'now'
+app: 'detection_rule_repository'
+type: 'report'
+whitelist: 1
+alert_action: 
+    summary_index:
+        source: 1
+        name: 'threat-hunting'
+````
+
+A report stores its result in the summary index. With the name option, a dedicated index to store the results can be defined.
+
 
 ## Email action
 ![text](https://github.com/P4T12ICK/Sigma2SplunkAlert/blob/master/images/Sigma2SplunkAlert_Email.jpg)
