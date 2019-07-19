@@ -3,30 +3,24 @@ Sigma2SplunkAlert uses a configuration in yml syntax to provide Splunk Alerts co
 ## Splunk Alert 
 
 ````
-cron_schedule: '*/10 * * * *'
-earliest_time: '-10m'
-latest_time: 'now'
-app: 'detection_rule_repository'
-type: 'alert'
-whitelist: 1
-alert_action: 
-    email:
-        to: 'test@test.de' 
-        subject: 'Splunk Alert: $name$'
-        message: 'Splunk Alert $name$ triggered |List of interesting fields:  %fields% '
-        result_link: 0
-        view_link: 0
-        include_search: 0 
-        include_trigger: 0
-        include_trigger_time: 0
-        inline: 0 
-        sendcsv: 0
-        sendpdf: 0
-        sendresults: 0
-    triggered_alerts:
-        severity: 3
+app: [mandatory]
+cron_schedule: [mandatory]
+earliest_time: [mandatory]
+latest_time: [mandatory]
+schedule_window: [mandatory]
+search_transformations: [optional]
+    - add_host_field
+    - add_transforming_command
+    - add_whitelist
+alert_action:
     summary_index:
-        source: 1
+        name: 'threat-hunting'
+        enrich_tags: 1
+        enrich_level: 1
+    email:
+        to: 'test@test.de'
+        subject: 'Splunk Alert: $name$'
+        message: 'Splunk Alert $name$ triggered
 ````
 
 * cron_schedule: The cron schedule for the alert.
@@ -38,6 +32,29 @@ alert_action:
 * alert_action: Contains either an email action or triggered_alerts action or both (as shown in example).
 * email: different options for email alert action (see next chapter for further info).
 * triggered_alerts: Add alert to triggered alerts with specific severity.
+
+Example:
+````
+app: 'sigma_hunting_app'
+cron_schedule: '*/10 * * * *'
+earliest_time: '-10m'
+latest_time: 'now'
+schedule_window: auto
+search_transformations:
+    - add_host_field
+    - add_transforming_command
+    - add_whitelist
+alert_action:
+    summary_index:
+        name: 'threat-hunting'
+        enrich_tags: 1
+        enrich_level: 1
+    email:
+        to: 'test@test.de'
+        subject: 'Splunk Alert: $name$'
+        message: 'Splunk Alert $name$ triggered |List of interesting fields:  %fields% |title: %title% status: %status% |description: %description% |references: %references% |tags: %tags% |author: %author% |date: %date% |falsepositives: %falsepositives% |level: %level%'
+```` 
+
 
 ## Splunk report
 
