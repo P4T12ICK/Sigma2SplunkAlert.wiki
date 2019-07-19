@@ -9,18 +9,16 @@ earliest_time: [mandatory]
 latest_time: [mandatory]
 schedule_window: [mandatory]
 search_transformations: [optional]
-    - add_host_field
-    - add_transforming_command
-    - add_whitelist
-alert_action:
-    summary_index:
-        name: 'threat-hunting'
-        enrich_tags: 1
-        enrich_level: 1
-    email:
-        to: 'test@test.de'
-        subject: 'Splunk Alert: $name$'
-        message: 'Splunk Alert $name$ triggered
+    - ...
+alert_action: [mandatory] (at least one action)
+    summary_index: [optional]
+        name: [mandatory]
+        enrich_tags: [optional]
+        enrich_level: [optional]
+    email: [optional]
+        to: 'test@test.de' [mandatory]
+        subject: 'Splunk Alert: $name$' [mandatory]
+        message: 'Splunk Alert $name$ triggered [mandatory]
 ````
 
 * cron_schedule: The cron schedule for the alert.
