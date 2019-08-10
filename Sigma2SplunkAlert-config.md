@@ -7,7 +7,8 @@ app: [mandatory]
 cron_schedule: [mandatory]
 earliest_time: [mandatory]
 latest_time: [mandatory]
-schedule_window: [mandatory]
+schedule_window: [optional]
+allow_skew: [optional]
 search_transformations: [optional]
     - ...
 alert_action: [mandatory] (at least one action)
@@ -36,6 +37,8 @@ alert_action: [mandatory] (at least one action)
 * latest_time: The Splunk latest time for the alert.
 * schedule_window: When schedule_window is non-zero, it indicates to the scheduler that the
   search does not require a precise start time. See Splunk savedsearches.conf configuration for more information.
+* allow_skew: Lets the search scheduler randomly distribute scheduled searches more
+  evenly over the scheduled time periods. See Splunk savedsearches.conf configuration for more information.
 * search_transformations: Allow to customize the Splunk output with a list of search transformations, which needs to be defined in DetectionRuleConverter.
 * alert_action: Contains either an email action or summary index action or both (as shown in example).
 * summary_index: Stores the triggered detection rules in a summary index (see next chapter for further info).
