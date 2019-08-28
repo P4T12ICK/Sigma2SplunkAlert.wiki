@@ -29,6 +29,21 @@ alert_action: [mandatory] (at least one action)
         sendcsv: [optional]
         sendpdf: [optional]
         sendresults: [optional]
+    alert_manager: [optional]
+        title: [optional]
+        auto_assign_owner: [optional]
+        append_incident: [optional]
+        auto_previous_resolve: [mandatory]
+        auto_subsequent_resolve: [mandatory]
+        auto_suppress_resolve: [mandatory]
+        auto_ttl_resove: [mandatory]
+        display_fields: [optional]
+        urgency: [optional]
+        impact: [optional]
+        category: [optional]
+        subcategory: [optional]
+        tags: [optional]
+        notification_scheme: [optional]
 ````
 
 * app: The Splunk alert dispatch app.
